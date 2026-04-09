@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Windows Update</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0078d7;
+      color: white;
+      font-family: Segoe UI, sans-serif;
+      text-align: center;
+    }
+
+    #update, #hack {
+      display: none;
+    }
+
+    #update {
+      display: block;
+      margin-top: 20%;
+      font-size: 30px;
+    }
+
+    #yuzde {
+      font-size: 50px;
+      margin-top: 20px;
+    }
+
+    #hack {
+      background: black;
+      color: lime;
+      height: 100vh;
+      text-align: left;
+      padding: 20px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+<div id="update">
+  <h1>Working on updates...</h1>
+  <div id="yuzde">0%</div>
+  <p>Do not turn off your computer</p>
+</div>
+
+<div id="hack">
+  <h2>HACKING SYSTEM...</h2>
+  <div id="terminal"></div>
+</div>
+
+<script>
+let yuzde = 0;
+let updateDiv = document.getElementById("update");
+let hackDiv = document.getElementById("hack");
+let yuzdeText = document.getElementById("yuzde");
+
+let updateInterval = setInterval(() => {
+  yuzde++;
+  yuzdeText.innerText = yuzde + "%";
+
+  if (yuzde >= 100) {
+    clearInterval(updateInterval);
+    updateDiv.style.display = "none";
+    hackDiv.style.display = "block";
+    baslaHack();
+  }
+}, 50);
+
+const satirlar = [
+  "Connecting to device...",
+  "Access granted ✔",
+  "Downloading private data...",
+  "Decrypting passwords...",
+  "Camera access enabled 📸",
+  "Uploading files...",
+  "DONE."
+];
+
+let i = 0;
+
+function baslaHack() {
+  let terminal = document.getElementById("terminal");
+
+  function yaz() {
+    if (i < satirlar.length) {
+      terminal.innerHTML += satirlar[i] + "\\n";
+      i++;
+      setTimeout(yaz, 700);
+    } else {
+      setTimeout(() => {
+        alert("😄 ŞAKA! Hiçbir şey yapılmadı!");
+      }, 1000);
+    }
+  }
+
+  yaz();
+}
+</script>
+
+</body>
+</html>
